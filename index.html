@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Little Leave | Time off requests for new dads</title>
+<meta name="description" content="Official leave request portal. All decisions final. Probably.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fff8f1;
+    --surface: #ffffff;
+    --surface-2: #fff3e6;
+    --border: #f1e3d3;
+    --border-strong: #ead6c2;
+    --text: #4b3f5e;
+    --muted: #8a7e9b;
+    --dim: #b2a8c0;
+    --accent: #5fb0dd;
+    --accent-dim: #e4f3fb;
+    --pink: #f7b9cb;
+    --pink-dim: #fdeef3;
+    --mint: #48b08a;
+    --mint-dim: #e2f6ee;
+    --butter: #ffe08f;
+    --lav: #cbb8f2;
+    --lav-dim: #f2ecfd;
+    --deny: #e0697a;
+    --deny-dim: #fde8eb;
+    --cond: #d59a1f;
+    --cond-dim: #fff4d8;
+    --round: "Fredoka", "Nunito", system-ui, sans-serif;
+    --mono: var(--round);
+    --sans: "Nunito", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background-color: var(--bg);
+    background-image: radial-gradient(#f6dfe6 1.6px, transparent 1.7px), radial-gradient(#dcecf7 1.6px, transparent 1.7px);
+    background-size: 36px 36px;
+    background-position: 0 0, 18px 18px;
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15.5px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px 80px; }
+
+  /* Top bar */
+  .topbar {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255, 248, 241, 0.92);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border-bottom: 2px dashed var(--border-strong);
+  }
+  .topbar-inner {
+    max-width: 880px; margin: 0 auto; padding: 12px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand { font-family: var(--round); font-weight: 600; font-size: 21px; cursor: pointer; display: flex; align-items: center; gap: 10px; color: var(--text); }
+  .brand svg { width: 40px; height: 40px; flex-shrink: 0; }
+  .brand small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); line-height: 1.2; }
+  .brand span { color: var(--accent); }
+  .approver-pill {
+    font-family: var(--round); font-size: 13px;
+    background: var(--pink-dim); color: #b5577a; padding: 7px 14px; border-radius: 999px;
+    display: flex; align-items: center; gap: 8px; white-space: nowrap;
+  }
+  .dot { width: 8px; height: 8px; background: #e98aa8; border-radius: 50%; flex-shrink: 0; animation: pulse 2s infinite; }
+  @keyframes pulse { 50% { opacity: 0.35; } }
+
+  /* Headings */
+  h1 { font-family: var(--round); font-size: 34px; font-weight: 600; line-height: 1.2; }
+  h2 { font-family: var(--round); font-size: 19px; font-weight: 500; color: var(--text); margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+  h2::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--pink); flex-shrink: 0; }
+  section:nth-of-type(2n) h2::before { background: var(--accent); }
+  section:nth-of-type(3n) h2::before { background: var(--butter); }
+  .hero { padding: 40px 0 26px; position: relative; }
+  .hero p { color: var(--muted); margin-top: 10px; max-width: 580px; font-size: 16.5px; }
+  .hero .accent { color: var(--accent); }
+  .hero::after {
+    content: ""; position: absolute; right: 0; top: 34px; width: 130px; height: 70px; opacity: 0.9; pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 70'%3E%3Cg fill='%23ffffff' stroke='%23e2d3c4' stroke-width='2'%3E%3Cpath d='M30 58h72a18 18 0 0 0 0-36 26 26 0 0 0-49-6 20 20 0 0 0-23 42z'/%3E%3C/g%3E%3Ccircle cx='14' cy='18' r='4' fill='%23ffe08f'/%3E%3Ccircle cx='120' cy='10' r='3' fill='%23f7b9cb'/%3E%3C/svg%3E") no-repeat center / contain;
+  }
+  @media (max-width: 640px) { .hero::after { display: none; } h1 { font-size: 28px; } }
+
+  section { margin-top: 38px; }
+
+  /* Stat tiles */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .stat { background: var(--surface); padding: 18px; border-radius: 22px; border: 2px solid var(--border); }
+  .stat:nth-child(1) { background: var(--pink-dim); border-color: #f8d6e1; }
+  .stat:nth-child(2) { background: var(--accent-dim); border-color: #cfe8f6; }
+  .stat:nth-child(3) { background: var(--mint-dim); border-color: #c8ecdc; }
+  .stat:nth-child(4) { background: #fff6da; border-color: #fbe7ac; }
+  .stat .label { font-family: var(--round); font-size: 13px; color: var(--muted); }
+  .stat .value { font-family: var(--round); font-size: 28px; font-weight: 600; margin-top: 4px; }
+  .stat .value.neg { color: var(--deny); }
+  .stat .sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  @media (max-width: 680px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+  /* Panels and form */
+  .panel { background: var(--surface); border: 2px solid var(--border); padding: 26px; border-radius: 26px; box-shadow: 0 6px 0 var(--border); }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px; }
+  @media (max-width: 600px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+  .field { margin-bottom: 20px; }
+  label.lbl, .lbl {
+    display: block; font-family: var(--round); font-size: 14px; font-weight: 500;
+    color: var(--text); margin-bottom: 8px;
+  }
+  input[type="text"], input[type="date"], input[type="time"], select, textarea {
+    width: 100%; background: var(--bg); color: var(--text); border: 2px solid var(--border-strong);
+    font-family: var(--sans); font-size: 15.5px; padding: 12px 14px; border-radius: 16px; outline: none;
+    -webkit-appearance: none; appearance: none;
+  }
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238a7e9b' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 16px center; padding-right: 40px;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--accent); background: #fff; }
+  textarea { resize: vertical; min-height: 96px; }
+  .hint { font-size: 13px; color: var(--muted); margin-top: 6px; min-height: 1em; font-style: italic; }
+
+  .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 600px) { .checks { grid-template-columns: 1fr; } }
+  .check {
+    display: flex; align-items: center; gap: 10px; padding: 11px 14px; border: 2px solid var(--border);
+    background: var(--bg); cursor: pointer; font-size: 14.5px; user-select: none; border-radius: 16px;
+    transition: transform 0.12s, border-color 0.12s;
+  }
+  .check:hover { border-color: var(--pink); transform: translateY(-1px); }
+  .check input { position: absolute; opacity: 0; pointer-events: none; }
+  .box { width: 20px; height: 20px; border: 2px solid var(--dim); border-radius: 50%; flex-shrink: 0; position: relative; background: #fff; }
+  .check input:checked + .box { background: var(--mint); border-color: var(--mint); }
+  .check input:checked + .box::after {
+    content: ""; position: absolute; left: 5px; top: 2px; width: 4px; height: 8px;
+    border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg);
+  }
+  .check:has(input:checked) { border-color: var(--mint); background: var(--mint-dim); }
+
+  /* Meter */
+  .meter-wrap { border: 2px solid var(--border); background: var(--lav-dim); padding: 18px; margin-top: 6px; border-radius: 20px; }
+  .meter-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .meter-head .lbl { color: var(--muted); font-size: 12.5px; }
+  .meter-pct { font-family: var(--round); font-size: 34px; font-weight: 600; color: #8f6fd6; }
+  .meter-bar { height: 14px; background: #fff; margin: 10px 0; border-radius: 999px; overflow: hidden; border: 2px solid #e4d9f8; }
+  .meter-fill { height: 100%; background: var(--lav); width: 0; transition: width 0.5s cubic-bezier(.3,1.4,.5,1); border-radius: 999px;
+    background-image: repeating-linear-gradient(45deg, transparent 0 8px, rgba(255,255,255,0.45) 8px 16px); }
+  .meter-verdict { font-size: 14.5px; color: var(--text); }
+
+  /* Buttons */
+  .btn {
+    font-family: var(--round); font-size: 16px; font-weight: 500;
+    padding: 13px 22px; border: 2px solid var(--accent); background: var(--accent); color: #fff;
+    cursor: pointer; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    text-decoration: none; transition: transform 0.12s, box-shadow 0.12s; box-shadow: 0 4px 0 #3f8fbc;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #3f8fbc; }
+  .btn.ghost { background: #fff; color: var(--text); border-color: var(--border-strong); box-shadow: 0 4px 0 var(--border-strong); }
+  .btn.ghost:hover { border-color: var(--pink); color: #b5577a; }
+  .btn.deny { background: var(--deny); color: #fff; border-color: var(--deny); box-shadow: 0 4px 0 #b84a5a; }
+  .btn.cond { background: var(--cond); color: #fff; border-color: var(--cond); box-shadow: 0 4px 0 #a87714; }
+  .btn.small { padding: 6px 14px; font-size: 13.5px; box-shadow: 0 3px 0 var(--border-strong); }
+  .btn.block { width: 100%; }
+  .btn[disabled] { opacity: 0.4; cursor: not-allowed; }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn-row .btn { flex: 1 1 160px; }
+
+  /* Terminal (now a baby monitor) */
+  .terminal {
+    font-family: var(--round); font-size: 14.5px; background: #fff; border: 2px solid var(--border);
+    padding: 18px 20px; color: var(--muted); min-height: 200px; white-space: pre-wrap; border-radius: 22px; line-height: 1.75;
+  }
+  .terminal .ok { color: var(--mint); font-weight: 600; }
+  .terminal .bad { color: var(--deny); font-weight: 600; }
+  .terminal .warn { color: var(--cond); font-weight: 600; }
+  .cursor { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--pink); vertical-align: 0; animation: pulse 0.8s infinite; }
+
+  /* Request card */
+  .doc { background: var(--surface); border: 2px solid var(--border); position: relative; overflow: hidden; border-radius: 26px; box-shadow: 0 6px 0 var(--border); }
+  .doc-head { padding: 18px 24px; background: var(--accent-dim); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+  .doc-ref { font-family: var(--round); font-size: 20px; font-weight: 600; }
+  .doc-meta { font-size: 13px; color: var(--muted); }
+  .doc-body { padding: 8px 24px 22px; }
+  .row { display: grid; grid-template-columns: 170px 1fr; gap: 12px; padding: 12px 0; border-bottom: 2px dotted var(--border); }
+  .row:last-child { border-bottom: 0; }
+  .row .k { font-family: var(--round); font-size: 14px; color: var(--muted); }
+  .row .v { font-size: 15.5px; word-break: break-word; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; gap: 2px; } }
+  .tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 13px; padding: 4px 11px; border-radius: 999px; background: var(--bg); color: var(--text); border: 2px solid var(--border); }
+  .tag.yes { background: var(--mint-dim); border-color: #bfe8d6; color: #2f8f6b; }
+  .tag.no { background: var(--deny-dim); border-color: #f8cdd4; color: var(--deny); text-decoration: line-through; }
+
+  .stamp {
+    position: absolute; right: 22px; top: 74px; transform: rotate(-9deg);
+    font-family: var(--round); font-weight: 600; font-size: 22px; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 8px 18px; border: 4px solid currentColor; border-radius: 18px; pointer-events: none; text-align: center; line-height: 1.2;
+    background: rgba(255,255,255,0.85);
+    animation: thud 0.4s cubic-bezier(.2,1.6,.4,1) both;
+  }
+  .stamp.approved { color: var(--mint); }
+  .stamp.denied { color: var(--deny); }
+  .stamp.conditions, .stamp.escalated { color: var(--cond); font-size: 18px; }
+  @keyframes thud { from { transform: rotate(-9deg) scale(2.2); opacity: 0; } to { transform: rotate(-9deg) scale(1); opacity: 1; } }
+  @media (max-width: 560px) { .stamp { position: static; display: inline-block; margin: 16px 24px 0; } }
+
+  .note-box { background: var(--mint-dim); padding: 14px 18px; margin-top: 18px; border-radius: 18px; border: 2px solid #c8ecdc; }
+  .note-box.denied { border-color: #f8cdd4; background: var(--deny-dim); }
+  .note-box.conditions, .note-box.escalated { border-color: #f6e1a8; background: var(--cond-dim); }
+  .note-box .lbl { margin-bottom: 2px; color: var(--muted); font-size: 13px; }
+
+  /* Chips */
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .chip {
+    font-family: var(--sans); font-size: 13.5px; padding: 6px 13px; border: 2px solid var(--border);
+    background: var(--bg); color: var(--text); cursor: pointer; border-radius: 999px;
+  }
+  .chip:hover { border-color: var(--pink); background: var(--pink-dim); }
+
+  /* Decision choice */
+  .choice-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  @media (max-width: 680px) { .choice-grid { grid-template-columns: 1fr 1fr; } }
+  .choice {
+    border: 2px solid var(--border); background: var(--bg); padding: 16px 14px; cursor: pointer; text-align: left;
+    color: var(--text); font-family: var(--sans); border-radius: 20px; transition: transform 0.12s;
+  }
+  .choice:hover { transform: translateY(-2px); }
+  .choice strong { display: block; font-family: var(--round); font-size: 17px; font-weight: 600; margin-bottom: 2px; }
+  .choice span { font-size: 13px; color: var(--muted); }
+  .choice.sel-approved { border-color: var(--mint); background: var(--mint-dim); }
+  .choice.sel-approved strong { color: var(--mint); }
+  .choice.sel-conditions, .choice.sel-escalated { border-color: var(--cond); background: var(--cond-dim); }
+  .choice.sel-conditions strong, .choice.sel-escalated strong { color: var(--cond); }
+  .choice.sel-denied { border-color: var(--deny); background: var(--deny-dim); }
+  .choice.sel-denied strong { color: var(--deny); }
+
+  /* History */
+  .history { border: 2px solid var(--border); border-radius: 22px; overflow: hidden; background: var(--surface); }
+  .h-row {
+    display: grid; grid-template-columns: 120px 1fr auto auto; gap: 14px; align-items: center;
+    padding: 14px 18px; border-bottom: 2px dotted var(--border); background: var(--surface);
+  }
+  .h-row:last-child { border-bottom: 0; }
+  .h-id { font-family: var(--round); font-size: 14px; color: var(--muted); }
+  .h-what { font-size: 15px; font-weight: 600; }
+  .h-what small { display: block; color: var(--muted); font-size: 12.5px; font-weight: 400; }
+  @media (max-width: 600px) { .h-row { grid-template-columns: 1fr auto; } .h-id { grid-column: 1 / -1; } .h-row .btn { grid-column: 1 / -1; } }
+  .status {
+    font-family: var(--round); font-size: 12.5px; font-weight: 500;
+    padding: 4px 12px; border-radius: 999px; background: var(--lav-dim); color: #8f6fd6; white-space: nowrap;
+  }
+  .status.approved { background: var(--mint-dim); color: #2f8f6b; }
+  .status.denied { background: var(--deny-dim); color: var(--deny); }
+  .status.conditions, .status.escalated { background: var(--cond-dim); color: #a87714; }
+  .empty { padding: 30px 16px; text-align: center; color: var(--muted); font-size: 14.5px; background: var(--surface); font-style: italic; }
+
+  /* Policy */
+  details.policy { border: 2px solid var(--border); background: var(--surface); border-radius: 22px; overflow: hidden; }
+  details.policy summary {
+    cursor: pointer; padding: 16px 22px; font-family: var(--round); font-size: 17px; font-weight: 500;
+    color: var(--text); list-style: none; display: flex; justify-content: space-between; align-items: center;
+  }
+  details.policy summary::-webkit-details-marker { display: none; }
+  details.policy summary::after {
+    content: "+"; color: #fff; background: var(--pink); width: 26px; height: 26px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
+  }
+  details.policy[open] summary::after { content: "2"; }
+  details.policy ol { padding: 0 24px 22px 46px; color: var(--muted); font-size: 14.5px; }
+  details.policy li { margin-bottom: 8px; }
+  details.policy li strong { color: var(--text); font-weight: 700; }
+
+  .link-box {
+    font-size: 12.5px; color: var(--muted); background: var(--bg); border: 2px dashed var(--border-strong);
+    padding: 10px 14px; word-break: break-all; max-height: 64px; overflow: hidden; margin: 14px 0; border-radius: 14px;
+  }
+
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); opacity: 0;
+    background: var(--text); color: #fff; font-family: var(--round); font-size: 14.5px;
+    padding: 11px 20px; transition: all 0.25s; pointer-events: none; z-index: 50; border-radius: 999px;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  footer { margin-top: 56px; padding-top: 20px; border-top: 2px dashed var(--border-strong); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+  @media (max-width: 480px) { .pill-extra { display: none; } }
+  .hidden { display: none !important; }
+  .mt { margin-top: 18px; }
+  .muted { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand" id="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="42" rx="17" ry="3" fill="#dcecf7"/><path d="M8 28c0-5 5-8 11-8h4c-3-2-4-5-4-8a9 9 0 0 1 18 0c0 3-1 5-3 7 5 1 8 5 8 10 0 7-7 11-17 11S8 36 8 28z" fill="#ffe08f" stroke="#e8b94a" stroke-width="1.5"/><path d="M36 11l7 1.5-7 2.5z" fill="#f59a5b"/><circle cx="31" cy="10" r="1.8" fill="#4b3f5e"/><circle cx="29" cy="15" r="2" fill="#f7b9cb" opacity=".8"/><path d="M17 28c3 3 8 3 11 0" fill="none" stroke="#e8b94a" stroke-width="1.5" stroke-linecap="round"/></svg><div>Little <span>Leave</span><small>Time off requests for new dads</small></div></div>
+    <div class="approver-pill"><span class="dot"></span><span id="approverStatus">Approver: online</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ HOME / REQUESTER VIEW ============ -->
+  <div id="view-home">
+    <div class="hero">
+      <h1>Welcome back, <span class="accent" data-name="requester">Noah</span>.</h1>
+      <p>Submit a leave request below. All requests are routed to your Approver, <span data-name="approver">Lauren</span>, for review. Response times may vary. Responses may also not vary. They are usually "no".</p>
+    </div>
+
+    <section>
+      <h2>Your balance</h2>
+      <div class="stats">
+        <div class="stat">
+          <div class="label">Leave remaining</div>
+          <div class="value neg">-0.5 days</div>
+          <div class="sub">Resets when they turn 18</div>
+        </div>
+        <div class="stat">
+          <div class="label" id="tile2Label">Sleep debt</div>
+          <div class="value" id="tile2Value">&infin;</div>
+          <div class="sub" id="tile2Sub">Unquantifiable</div>
+        </div>
+        <div class="stat">
+          <div class="label">Requests approved</div>
+          <div class="value" id="approvedCount">0/0</div>
+          <div class="sub" id="approvalRate">No data. Yet.</div>
+        </div>
+        <div class="stat">
+          <div class="label">Brownie points</div>
+          <div class="value" id="pointsValue">0</div>
+          <div class="sub">Non-transferable</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="formSection">
+      <h2>New leave request</h2>
+      <form class="panel" id="leaveForm" novalidate>
+        <div class="field">
+          <label class="lbl" for="type">Leave type</label>
+          <select id="type" required></select>
+          <div class="hint" id="typeHint"></div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label class="lbl" for="date">Date</label>
+            <input type="date" id="date" required>
+          </div>
+          <div class="field">
+            <label class="lbl" for="from">From</label>
+            <input type="time" id="from" value="19:00">
+          </div>
+          <div class="field">
+            <label class="lbl" for="to">Until</label>
+            <input type="time" id="to" value="23:00">
+          </div>
+        </div>
+        <div class="hint" id="durationHint" style="margin:-8px 0 18px"></div>
+
+        <div class="field">
+          <label class="lbl" for="reason">Business justification</label>
+          <textarea id="reason" placeholder="e.g. Dave's leaving do. It would be rude not to. I will be home by 10 (actual estimate: 1am)."></textarea>
+        </div>
+
+        <div class="field">
+          <span class="lbl">Offered in exchange (optional, strongly advised)</span>
+          <div class="checks" id="offers"></div>
+        </div>
+
+        <div class="field">
+          <span class="lbl">Pre-submission compliance checks</span>
+          <div class="checks" id="checks"></div>
+        </div>
+
+        <div class="field">
+          <span class="lbl">Live approval likelihood</span>
+          <div class="meter-wrap">
+            <div class="meter-head">
+              <span class="meter-pct" id="pct">0%</span>
+              <span class="lbl" style="margin:0">Powered by Lauren-GPT</span>
+            </div>
+            <div class="meter-bar"><div class="meter-fill" id="fill"></div></div>
+            <div class="meter-verdict" id="verdict">Select a leave type to begin.</div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn block mt">Submit for approval</button>
+      </form>
+    </section>
+
+    <!-- Processing + share panel -->
+    <section id="processSection" class="hidden">
+      <h2>Checking the baby monitor</h2>
+      <div class="terminal" id="terminal"></div>
+      <div id="sharePanel" class="panel hidden" style="margin-top:16px">
+        <div class="lbl">Request submitted</div>
+        <p style="margin-top:4px">Reference <strong id="shareRef" style="font-family:var(--mono)"></strong> is now with the Approver. Send it to her, or hand her your phone if you are brave.</p>
+        <div class="link-box" id="shareLink"></div>
+        <div class="btn-row">
+          <a class="btn" id="waBtn" target="_blank" rel="noopener">Send via WhatsApp</a>
+          <button class="btn ghost" id="copyBtn" type="button">Copy link</button>
+          <button class="btn ghost hidden" id="nativeShareBtn" type="button">Share</button>
+          <button class="btn ghost" id="handBtn" type="button">Hand phone to <span data-name="approver">Lauren</span></button>
+        </div>
+        <button class="btn ghost block mt" id="newReqBtn" type="button">Submit another request (bold)</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Request history</h2>
+      <div class="history" id="history"></div>
+      <div style="text-align:right;margin-top:10px">
+        <button class="btn ghost small" id="clearBtn" type="button">Shred all records</button>
+      </div>
+    </section>
+
+    <section>
+      <details class="policy">
+        <summary>Household Leave Policy (v3, revised at 3am)</summary>
+        <ol>
+          <li><strong>All leave is subject to approval by the Approver.</strong> The Approver's decision is final, binding, and may be changed retrospectively.</li>
+          <li>Leave may not be taken during feeds, bath time, bedtime, the witching hour, or any period in which the Approver is tired (all periods).</li>
+          <li>Requests submitted with less than three weeks' notice will be treated as a joke. Requests submitted with more than three weeks' notice will be forgotten.</li>
+          <li>"Popping out for five minutes" will be recorded as two hours.</li>
+          <li>Sweeteners offered are legally binding. Back rubs are non-refundable.</li>
+          <li>The Requester acknowledges that any leave taken may be referenced in all future disagreements, in perpetuity.</li>
+          <li>The Approver reserves the right to escalate any request to her mum without notice.</li>
+          <li>Approved leave does not include the following morning. The hangover is taken at the Requester's own risk and in full view of the baby.</li>
+          <li>Section 1 applies to this policy as a whole.</li>
+        </ol>
+      </details>
+    </section>
+  </div>
+
+  <!-- ============ APPROVER VIEW ============ -->
+  <div id="view-approve" class="hidden">
+    <div class="hero">
+      <h1>Action required, <span class="accent" data-name="approver">Lauren</span>.</h1>
+      <p>A leave request from <span data-name="requester">Noah</span> is awaiting your decision. Take as long as you like. He will wait.</p>
+    </div>
+
+    <div class="doc" id="approveDoc"></div>
+
+    <section>
+      <h2>Your decision</h2>
+      <div class="panel">
+        <div class="choice-grid" id="choices">
+          <button class="choice" data-status="approved" type="button"><strong>Approve</strong><span>Feeling generous</span></button>
+          <button class="choice" data-status="conditions" type="button"><strong>Conditional</strong><span>Yes, but...</span></button>
+          <button class="choice" data-status="denied" type="button"><strong>Deny</strong><span>Absolutely not</span></button>
+          <button class="choice" data-status="escalated" type="button"><strong>Refer to mum</strong><span>Above my pay grade</span></button>
+        </div>
+
+        <div id="noteArea" class="hidden mt">
+          <span class="lbl" id="noteLabel">Notes</span>
+          <div class="chips" id="chips"></div>
+          <textarea id="note" placeholder="Add a note for the Requester"></textarea>
+          <button class="btn block mt" id="decideBtn" type="button">Confirm decision</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="decisionShare" class="hidden">
+      <h2>Notify the Requester</h2>
+      <div class="panel">
+        <p>Decision logged. Send the outcome back to <span data-name="requester">Noah</span> so he can process his feelings.</p>
+        <div class="link-box" id="decisionLink"></div>
+        <div class="btn-row">
+          <a class="btn" id="decisionWaBtn" target="_blank" rel="noopener">Send via WhatsApp</a>
+          <button class="btn ghost" id="decisionCopyBtn" type="button">Copy link</button>
+          <button class="btn ghost hidden" id="decisionNativeBtn" type="button">Share</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ DECISION VIEW ============ -->
+  <div id="view-decision" class="hidden">
+    <div class="hero">
+      <h1 id="decisionTitle">Your request has been reviewed.</h1>
+      <p id="decisionSub"></p>
+    </div>
+    <div class="doc" id="decisionDoc"></div>
+    <div class="btn-row mt">
+      <button class="btn ghost" id="backBtn" type="button">Back to portal</button>
+      <button class="btn" id="appealBtn" type="button">Submit an appeal</button>
+    </div>
+  </div>
+
+  <footer>
+    <span>Little Leave. Powered by sleep deprivation and Calpol.</span>
+    <span>Open 24/7. Unfortunately, so is the baby.</span>
+  </footer>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   CONFIG: edit these
+   ========================================================= */
+const CONFIG = {
+  requester: "Noah",
+  approver: "Lauren",
+  babyName: "the baby",     // e.g. "Freddie"
+  babyBorn: ""              // e.g. "2026-12-01" (YYYY-MM-DD). Leave blank if unknown.
+};
+
+/* ========================================================= */
+const TYPES = [
+  { id: "pub",    label: "Pub with the lads",                base: 25, note: "Historically described as \"just the one\"." },
+  { id: "golf",   label: "Golf (18 holes)",                  base: 12, note: "Minimum five hours. Plus the 19th hole." },
+  { id: "fives",  label: "Five-a-side",                      base: 38, note: "More likely to be approved if he comes home injured." },
+  { id: "gaming", label: "Gaming session (ranked)",          base: 22, note: "Cannot be paused. Allegedly." },
+  { id: "match",  label: "Watching the match uninterrupted", base: 40, note: "Includes extra time, penalties and \"the analysis\"." },
+  { id: "nap",    label: "Nap (unsupervised)",               base: 50, note: "Will be deducted from her nap allowance." },
+  { id: "liein",  label: "Lie-in past 7am",                  base: 15, note: "Widely considered a myth. Sources disputed." },
+  { id: "loo",    label: "Extended bathroom sabbatical",     base: 62, note: "Screen time will be audited." },
+  { id: "shed",   label: "Shed / garage time",               base: 45, note: "Must produce visible results." },
+  { id: "other",  label: "Other (justify extensively)",      base: 30, note: "The justification box is not optional in spirit." }
+];
+
+const OFFERS = [
+  { id: "feeds",    label: "Takes every night feed for a week", v: 22, pts: 50 },
+  { id: "lie",      label: "Gives her a lie-in this weekend",    v: 18, pts: 35 },
+  { id: "spa",      label: "Books her a spa day",                v: 25, pts: 60 },
+  { id: "takeaway", label: "She picks the takeaway for a month", v: 12, pts: 20 },
+  { id: "feet",     label: "Back rub (minimum 20 minutes)",      v: 10, pts: 15 },
+  { id: "shop",     label: "Does the big shop, alone",           v: 8,  pts: 10 }
+];
+
+const CHECKS = [
+  { id: "dish",    label: "Dishwasher emptied and reloaded" },
+  { id: "bottles", label: "Bottles washed and sterilised" },
+  { id: "bin",     label: "Nappy bin emptied" },
+  { id: "bag",     label: "Changing bag restocked" },
+  { id: "nice",    label: "Told her she looks nice today" },
+  { id: "mil",     label: "Been polite to her mum recently" }
+];
+
+const STATUS_TEXT = {
+  pending: "Pending",
+  approved: "Approved",
+  conditions: "Approved with conditions",
+  denied: "Denied",
+  escalated: "Referred to mum"
+};
+
+const CHIPS = {
+  approved:   ["Have fun. Be quiet when you get in.", "Fine. You owe me.", "Approved. Don't make it weird.", "Go, before I change my mind."],
+  conditions: ["Home by 10pm", "Two pints maximum", "You're doing bath time first", "Phone stays on loud", "You're doing the 2am feed", "Bring back a McDonald's"],
+  denied:     ["You went out last week", "The baby needs you", "Ask again when they sleep through", "No.", "I said no.", "Who is even going?", "Lol"],
+  escalated:  ["Let's see what my mum thinks", "Mum is reviewing. Godspeed.", "Escalated. She's already typing."]
+};
+
+/* ---------- helpers ---------- */
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const typeOf = (id) => TYPES.find(t => t.id === id) || TYPES[TYPES.length - 1];
+const baseUrl = () => location.href.split("#")[0];
+
+function enc(obj) {
+  const bytes = new TextEncoder().encode(JSON.stringify(obj));
+  let bin = "";
+  bytes.forEach(b => bin += String.fromCharCode(b));
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function dec(str) {
+  let s = str.replace(/-/g, "+").replace(/_/g, "/");
+  while (s.length % 4) s += "=";
+  const bin = atob(s);
+  const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+
+const store = {
+  get(key, fallback) { try { const v = localStorage.getItem("leaveos_" + key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; } },
+  set(key, val) { try { localStorage.setItem("leaveos_" + key, JSON.stringify(val)); } catch (e) {} }
+};
+
+function getHistory() { return store.get("history", []); }
+function saveHistory(h) { store.set("history", h); }
+function upsert(req) {
+  const h = getHistory();
+  const i = h.findIndex(x => x.id === req.id);
+  if (i >= 0) h[i] = { ...h[i], ...req }; else h.unshift(req);
+  saveHistory(h);
+}
+
+function fmtDate(iso) {
+  if (!iso) return "TBC";
+  const d = new Date(iso + "T12:00:00");
+  return d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+}
+function fmtHours(h) {
+  if (h == null) return "";
+  const whole = Math.floor(h), mins = Math.round((h - whole) * 60);
+  return (whole ? whole + "h" : "") + (mins ? " " + mins + "m" : "") || "0h";
+}
+function calcHours(from, to) {
+  if (!from || !to) return null;
+  const [fh, fm] = from.split(":").map(Number), [th, tm] = to.split(":").map(Number);
+  let diff = (th * 60 + tm) - (fh * 60 + fm);
+  if (diff <= 0) diff += 24 * 60;
+  return diff / 60;
+}
+
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove("show"), 2200);
+}
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); toast("Link copied"); }
+  catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); toast("Link copied"); } catch (_) { toast("Copy failed. Long-press the link instead."); }
+    ta.remove();
+  }
+}
+
+/* ---------- names ---------- */
+document.querySelectorAll("[data-name]").forEach(el => el.textContent = CONFIG[el.dataset.name]);
+$("#approverStatus").innerHTML = "Approver: " + esc(CONFIG.approver) + '<span class="pill-extra"> (online, unimpressed)</span>';
+
+/* ---------- build form ---------- */
+$("#type").innerHTML = '<option value="">Select leave type...</option>' +
+  TYPES.map(t => `<option value="${t.id}">${esc(t.label)}</option>`).join("");
+
+function buildChecks(el, list, name) {
+  el.innerHTML = list.map(o => `
+    <label class="check">
+      <input type="checkbox" name="${name}" value="${o.id}">
+      <span class="box"></span>
+      <span>${esc(o.label)}</span>
+    </label>`).join("");
+}
+buildChecks($("#offers"), OFFERS, "offer");
+buildChecks($("#checks"), CHECKS, "check");
+
+const today = new Date();
+const isoToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+$("#date").min = isoToday;
+
+function readForm() {
+  const type = $("#type").value;
+  const date = $("#date").value;
+  const from = $("#from").value, to = $("#to").value;
+  const hours = calcHours(from, to);
+  const offers = [...document.querySelectorAll('input[name="offer"]:checked')].map(i => i.value);
+  const checks = [...document.querySelectorAll('input[name="check"]:checked')].map(i => i.value);
+  return { type, date, from, to, hours, reason: $("#reason").value.trim(), offers, checks };
+}
+
+function likelihood(f) {
+  if (!f.type) return null;
+  let p = typeOf(f.type).base;
+  if (f.hours != null) { p -= f.hours * 4; if (f.hours > 6) p -= 10; }
+  f.offers.forEach(id => { const o = OFFERS.find(x => x.id === id); if (o) p += o.v; });
+  p += f.checks.length * 4;
+  if (f.date) {
+    const days = Math.round((new Date(f.date + "T12:00:00") - new Date(isoToday + "T12:00:00")) / 86400000);
+    if (days <= 1) p -= 10;
+    const dow = new Date(f.date + "T12:00:00").getDay();
+    if (dow === 0 || dow === 6) p -= 6;
+  }
+  if (f.reason.length > 80) p += 3;
+  return Math.max(1, Math.min(97, Math.round(p)));
+}
+function verdictFor(p) {
+  if (p == null) return "Select a leave type to begin.";
+  if (p < 15) return "Bold. Genuinely admire the confidence.";
+  if (p < 30) return "Unlikely. Prepare a backup plan and a nice text.";
+  if (p < 50) return "Coin flip. Consider adding a sweetener.";
+  if (p < 70) return "Promising. Do not get cocky.";
+  if (p < 90) return "Looking good. Do the dishes anyway.";
+  return "Near certain. 100% is not available on your plan.";
+}
+
+function updateLive() {
+  const f = readForm();
+  const t = f.type ? typeOf(f.type) : null;
+  $("#typeHint").textContent = t ? t.note : "";
+  $("#durationHint").textContent = f.hours != null
+    ? `Requested duration: ${fmtHours(f.hours)}. Logged duration (per policy 4): ${fmtHours(f.hours * 1.5 + 0.5)}.`
+    : "";
+  const p = likelihood(f);
+  $("#pct").textContent = (p ?? 0) + "%";
+  $("#fill").style.width = (p ?? 0) + "%";
+  $("#verdict").textContent = verdictFor(p);
+}
+$("#leaveForm").addEventListener("input", updateLive);
+$("#leaveForm").addEventListener("change", updateLive);
+
+/* ---------- stats ---------- */
+function renderStats() {
+  const h = getHistory();
+  const decided = h.filter(r => r.status && r.status !== "pending");
+  const yes = h.filter(r => r.status === "approved" || r.status === "conditions");
+  $("#approvedCount").textContent = `${yes.length}/${h.length}`;
+  $("#approvalRate").textContent = decided.length
+    ? `${Math.round(yes.length / decided.length * 100)}% success rate`
+    : "No data. Yet.";
+  const pts = h.reduce((sum, r) => {
+    if (r.status === "approved" || r.status === "conditions") {
+      return sum - 40 + (r.offers || []).reduce((s, id) => s + ((OFFERS.find(o => o.id === id) || {}).pts || 0), 0);
+    }
+    if (r.status === "denied") return sum + 5;
+    return sum;
+  }, 0);
+  $("#pointsValue").textContent = pts;
+  $("#pointsValue").className = "value" + (pts < 0 ? " neg" : "");
+
+  if (CONFIG.babyBorn) {
+    const days = Math.max(0, Math.floor((new Date(isoToday) - new Date(CONFIG.babyBorn)) / 86400000));
+    $("#tile2Label").textContent = "Sleep debt";
+    $("#tile2Value").textContent = (days * 4) + "h";
+    $("#tile2Sub").textContent = `${days} days since ${CONFIG.babyName} arrived`;
+  }
+}
+
+/* ---------- history ---------- */
+function renderHistory() {
+  const h = getHistory();
+  if (!h.length) {
+    $("#history").innerHTML = '<div class="empty">No requests on file. Suspiciously well behaved.</div>';
+  } else {
+    $("#history").innerHTML = h.map(r => `
+      <div class="h-row">
+        <span class="h-id">${esc(r.id)}</span>
+        <span class="h-what">${esc(typeOf(r.type).label)}<small>${esc(fmtDate(r.date))}${r.hours != null ? " &middot; " + esc(fmtHours(r.hours)) : ""}</small></span>
+        <span class="status ${esc(r.status)}">${esc(STATUS_TEXT[r.status] || r.status)}</span>
+        ${r.status === "pending"
+          ? `<button class="btn ghost small" data-resend="${esc(r.id)}" type="button">Resend</button>`
+          : `<button class="btn ghost small" data-view="${esc(r.id)}" type="button">View</button>`}
+      </div>`).join("");
+  }
+  renderStats();
+}
+$("#history").addEventListener("click", (e) => {
+  const rs = e.target.closest("[data-resend]"), vw = e.target.closest("[data-view]");
+  if (rs) {
+    const r = getHistory().find(x => x.id === rs.dataset.resend);
+    if (r) { showShare(r); $("#processSection").scrollIntoView({ behavior: "smooth" }); }
+  }
+  if (vw) {
+    const r = getHistory().find(x => x.id === vw.dataset.view);
+    if (r) location.hash = "d=" + enc(r);
+  }
+});
+$("#clearBtn").addEventListener("click", () => {
+  if (!getHistory().length) { toast("Nothing to shred"); return; }
+  saveHistory([]);
+  renderHistory();
+  toast("Records shredded. She still remembers.");
+});
+
+/* ---------- submit ---------- */
+function nextId() {
+  const n = store.get("counter", 0) + 1;
+  store.set("counter", n);
+  return `LV-${new Date().getFullYear()}-${String(n).padStart(4, "0")}`;
+}
+
+$("#leaveForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const f = readForm();
+  if (!f.type) { toast("Select a leave type"); $("#type").focus(); return; }
+  if (!f.date) { toast("Select a date"); $("#date").focus(); return; }
+  const req = {
+    id: nextId(), ...f,
+    likelihood: likelihood(f),
+    requester: CONFIG.requester, approver: CONFIG.approver,
+    created: new Date().toISOString(), status: "pending"
+  };
+  upsert(req);
+  renderHistory();
+  runTerminal(req);
+});
+
+function runTerminal(req) {
+  $("#formSection").classList.add("hidden");
+  $("#processSection").classList.remove("hidden");
+  $("#sharePanel").classList.add("hidden");
+  $("#processSection").scrollIntoView({ behavior: "smooth", block: "start" });
+
+  const has = (id) => req.checks.includes(id);
+  const lines = [
+    [`> Authenticating requester: ${req.requester}`, "OK", "ok"],
+    [`> Checking nappy bin status`, has("bin") ? "EMPTY" : "FULL", has("bin") ? "ok" : "bad"],
+    [`> Checking dishwasher`, has("dish") ? "OK" : "STILL FULL", has("dish") ? "ok" : "bad"],
+    [`> Cross-referencing last time out`, "FLAGGED", "warn"],
+    [`> Calculating sleep debt`, "OVERFLOW", "bad"],
+    [`> Weighing sweeteners (${req.offers.length})`, req.offers.length ? "NOTED" : "NONE FOUND", req.offers.length ? "ok" : "bad"],
+    [`> Approval likelihood`, req.likelihood + "%", req.likelihood >= 50 ? "ok" : "warn"],
+    [`> Routing to approver: ${req.approver}`, "DONE", "ok"]
+  ];
+  const term = $("#terminal");
+  term.innerHTML = "";
+  let i = 0;
+  (function step() {
+    if (i < lines.length) {
+      const [txt, res, cls] = lines[i];
+      term.innerHTML = term.innerHTML.replace('<span class="cursor"></span>', "") +
+        `${esc(txt)} ... <span class="${cls}">${esc(res)}</span>\n<span class="cursor"></span>`;
+      i++;
+      setTimeout(step, 260 + Math.random() * 260);
+    } else {
+      term.innerHTML = term.innerHTML.replace('<span class="cursor"></span>', "") + `\n<span class="ok">Request ${esc(req.id)} filed.</span>`;
+      showShare(req);
+    }
+  })();
+}
+
+function shareSetup({ url, msg, waEl, copyEl, nativeEl, linkEl }) {
+  linkEl.textContent = url;
+  waEl.href = "https://wa.me/?text=" + encodeURIComponent(msg + "\n\n" + url);
+  copyEl.onclick = () => copy(url);
+  if (navigator.share) {
+    nativeEl.classList.remove("hidden");
+    nativeEl.onclick = () => navigator.share({ title: "Little Leave", text: msg, url }).catch(() => {});
+  }
+}
+
+let currentShareReq = null;
+function showShare(req) {
+  currentShareReq = req;
+  $("#formSection").classList.add("hidden");
+  $("#processSection").classList.remove("hidden");
+  $("#sharePanel").classList.remove("hidden");
+  if (!$("#terminal").textContent.trim()) $("#terminal").innerHTML = `<span class="muted">Re-issuing request ${esc(req.id)}...</span>`;
+  $("#shareRef").textContent = req.id;
+  const url = baseUrl() + "#r=" + enc(req);
+  shareSetup({
+    url,
+    msg: `${req.approver}, you have a new leave request (${req.id}) from ${req.requester}: ${typeOf(req.type).label} on ${fmtDate(req.date)}. Please review at your earliest convenience.`,
+    waEl: $("#waBtn"), copyEl: $("#copyBtn"), nativeEl: $("#nativeShareBtn"), linkEl: $("#shareLink")
+  });
+}
+$("#handBtn").addEventListener("click", () => {
+  if (currentShareReq) { handedOver = true; location.hash = "r=" + enc(currentShareReq); }
+});
+$("#newReqBtn").addEventListener("click", resetForm);
+
+function resetForm() {
+  $("#leaveForm").reset();
+  $("#from").value = "19:00"; $("#to").value = "23:00";
+  $("#terminal").innerHTML = "";
+  $("#processSection").classList.add("hidden");
+  $("#formSection").classList.remove("hidden");
+  updateLive();
+}
+
+/* ---------- document rendering ---------- */
+function docHTML(r, decision) {
+  const t = typeOf(r.type);
+  const offers = (r.offers || []).map(id => OFFERS.find(o => o.id === id)).filter(Boolean);
+  const checksHTML = CHECKS.map(c => `<span class="tag ${(r.checks || []).includes(c.id) ? "yes" : "no"}">${esc(c.label)}</span>`).join("");
+  const stamp = decision && decision.status !== "pending"
+    ? `<div class="stamp ${esc(decision.status)}">${esc(STATUS_TEXT[decision.status])}</div>` : "";
+  const note = decision && decision.note
+    ? `<div class="note-box ${esc(decision.status)}"><span class="lbl">Note from ${esc(r.approver || CONFIG.approver)}</span>${esc(decision.note)}</div>` : "";
+  return `
+    <div class="doc-head">
+      <span class="doc-ref">${esc(r.id)}</span>
+      <span class="doc-meta">Filed ${esc(new Date(r.created).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }))}</span>
+    </div>
+    ${stamp}
+    <div class="doc-body">
+      <div class="row"><span class="k">Requested by</span><span class="v">${esc(r.requester || CONFIG.requester)}</span></div>
+      <div class="row"><span class="k">Leave type</span><span class="v">${esc(t.label)}</span></div>
+      <div class="row"><span class="k">Date</span><span class="v">${esc(fmtDate(r.date))}</span></div>
+      <div class="row"><span class="k">Time</span><span class="v">${esc(r.from || "?")} to ${esc(r.to || "?")} (${esc(fmtHours(r.hours))} claimed, realistically ${esc(fmtHours((r.hours || 0) * 1.5 + 0.5))})</span></div>
+      <div class="row"><span class="k">Justification</span><span class="v">${r.reason ? esc(r.reason) : '<span class="muted">None provided. Bold strategy.</span>'}</span></div>
+      <div class="row"><span class="k">Offered in exchange</span><span class="v">${offers.length ? '<div class="tag-list">' + offers.map(o => `<span class="tag yes">${esc(o.label)}</span>`).join("") + "</div>" : '<span class="muted">Nothing. Absolutely nothing.</span>'}</span></div>
+      <div class="row"><span class="k">Compliance</span><span class="v"><div class="tag-list">${checksHTML}</div></span></div>
+      <div class="row"><span class="k">System assessment</span><span class="v">${esc(r.likelihood)}% likely. <span class="muted">Advisory only. Nothing here is binding except the Approver's mood.</span></span></div>
+      ${decision && decision.at ? `<div class="row"><span class="k">Decided</span><span class="v">${esc(new Date(decision.at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }))}</span></div>` : ""}
+      ${note}
+    </div>`;
+}
+
+/* ---------- approver flow ---------- */
+let approveReq = null, chosen = null, handedOver = false;
+
+function openApprove(req) {
+  approveReq = req; chosen = null;
+  $("#approveDoc").innerHTML = docHTML(req);
+  document.querySelectorAll(".choice").forEach(c => c.className = "choice");
+  $("#noteArea").classList.add("hidden");
+  $("#decisionShare").classList.add("hidden");
+  $("#choices").parentElement.parentElement.classList.remove("hidden");
+  $("#note").value = "";
+}
+$("#choices").addEventListener("click", (e) => {
+  const b = e.target.closest(".choice");
+  if (!b) return;
+  chosen = b.dataset.status;
+  document.querySelectorAll(".choice").forEach(c => c.className = "choice" + (c === b ? " sel-" + chosen : ""));
+  $("#noteArea").classList.remove("hidden");
+  $("#noteLabel").textContent = { approved: "Parting words", conditions: "Conditions of approval", denied: "Reason for denial", escalated: "Note for the file" }[chosen];
+  $("#chips").innerHTML = CHIPS[chosen].map(c => `<button class="chip" type="button">${esc(c)}</button>`).join("");
+  const btn = $("#decideBtn");
+  btn.className = "btn block mt" + (chosen === "denied" ? " deny" : (chosen === "conditions" || chosen === "escalated") ? " cond" : "");
+  btn.textContent = { approved: "Approve request", conditions: "Approve with conditions", denied: "Deny request", escalated: "Escalate to mum" }[chosen];
+});
+$("#chips").addEventListener("click", (e) => {
+  const c = e.target.closest(".chip");
+  if (!c) return;
+  const ta = $("#note");
+  ta.value = ta.value ? ta.value.replace(/\s*$/, "") + (/[.!?]$/.test(ta.value.trim()) ? " " : ". ") + c.textContent : c.textContent;
+});
+$("#decideBtn").addEventListener("click", () => {
+  if (!approveReq || !chosen) return;
+  if (chosen === "conditions" && !$("#note").value.trim()) { toast("Conditions required. Be specific."); $("#note").focus(); return; }
+  const decided = { ...approveReq, status: chosen, note: $("#note").value.trim(), decidedAt: new Date().toISOString() };
+  upsert(decided);
+  if (handedOver) {
+    handedOver = false;
+    location.hash = "d=" + enc(decided);
+    return;
+  }
+  $("#choices").parentElement.parentElement.classList.add("hidden");
+  $("#approveDoc").innerHTML = docHTML(decided, { status: decided.status, note: decided.note, at: decided.decidedAt });
+  $("#decisionShare").classList.remove("hidden");
+  const url = baseUrl() + "#d=" + enc(decided);
+  shareSetup({
+    url,
+    msg: `Leave request ${decided.id} (${typeOf(decided.type).label}) has been reviewed. Outcome: ${STATUS_TEXT[decided.status].toUpperCase()}.`,
+    waEl: $("#decisionWaBtn"), copyEl: $("#decisionCopyBtn"), nativeEl: $("#decisionNativeBtn"), linkEl: $("#decisionLink")
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+/* ---------- decision flow ---------- */
+let decisionReq = null;
+function openDecision(r) {
+  decisionReq = r;
+  upsert(r);
+  const titles = {
+    approved:   ["Request approved.", "Go. Have fun. Remember who signed this off."],
+    conditions: ["Approved, with conditions.", "Read the conditions carefully. They will be enforced."],
+    denied:     ["Request denied.", "We appreciate your interest in leisure time. Unfortunately, on this occasion, no."],
+    escalated:  ["Referred to her mum.", "Your request has left the building. May God have mercy on your soul."],
+    pending:    ["Still pending.", "The Approver has not yet reviewed this request. Do not chase."]
+  };
+  const [t, s] = titles[r.status] || titles.pending;
+  $("#decisionTitle").textContent = t;
+  $("#decisionSub").textContent = s;
+  $("#decisionDoc").innerHTML = docHTML(r, { status: r.status, note: r.note, at: r.decidedAt });
+  $("#appealBtn").classList.toggle("hidden", !(r.status === "denied" || r.status === "escalated"));
+}
+$("#backBtn").addEventListener("click", goHome);
+$("#brand").addEventListener("click", goHome);
+$("#appealBtn").addEventListener("click", () => {
+  const r = decisionReq;
+  goHome();
+  if (!r) return;
+  setTimeout(() => {
+    $("#type").value = r.type;
+    $("#date").value = r.date;
+    $("#from").value = r.from; $("#to").value = r.to;
+    $("#reason").value = "APPEAL of " + r.id + ". " + (r.reason || "");
+    updateLive();
+    $("#formSection").scrollIntoView({ behavior: "smooth" });
+    toast("Appeal drafted. Consider more sweeteners.");
+  }, 50);
+});
+
+function goHome() {
+  history.replaceState(null, "", baseUrl());
+  route();
+}
+
+/* ---------- router ---------- */
+function show(id) {
+  ["view-home", "view-approve", "view-decision"].forEach(v => $("#" + v).classList.toggle("hidden", v !== id));
+  window.scrollTo(0, 0);
+}
+function route() {
+  const h = location.hash.slice(1);
+  try {
+    if (h.startsWith("r=")) { openApprove(dec(h.slice(2))); show("view-approve"); return; }
+    if (h.startsWith("d=")) { openDecision(dec(h.slice(2))); show("view-decision"); return; }
+  } catch (e) {
+    toast("That link is corrupted. Much like the Requester's sleep schedule.");
+  }
+  show("view-home");
+  resetForm();
+  renderHistory();
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
